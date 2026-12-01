@@ -412,7 +412,7 @@ if (/^[0-9a-f-]{36}$/i.test(CFG.umami)) { const sc = document.createElement('scr
 /* Teste A/B da tiragem grátis: A = síntese inteira, B = síntese cortada no meio. Cada pessoa fica sempre na mesma versão. */
 const AB = 'B';   // o teste da síntese terminou: todos veem a síntese cortada (curiosidade aberta)
 /* Teste A/B/C de funis (sorteio por aparelho, fica sempre no mesmo): A atual · B preço de mercado · C pessoa específica primeiro */
-let FUNIL = 'D'; try { FUNIL = JSON.parse(localStorage.getItem('tarot_funil')); if (FUNIL !== 'D' && FUNIL !== 'P') FUNIL = 'DP'[Math.floor(Math.random() * 2)]; localStorage.setItem('tarot_funil', JSON.stringify(FUNIL)) } catch (e) {} // teste de preço 2 (25/11): D barato × P premium
+let FUNIL = 'P'; try { localStorage.setItem('tarot_funil', JSON.stringify(FUNIL)) } catch (e) {} // 01/12: teste de preço encerrado, premium (P) venceu e vale pra todo mundo
 let BIO = null; try { BIO = JSON.parse(localStorage.getItem('tarot_bio')) } catch (e) {} // teste da roleta na bio: R × S
 let TOM = 'N'; try { TOM = JSON.parse(localStorage.getItem('tarot_tom')); if (TOM !== 'N' && TOM !== 'X') { TOM = Math.random() < .5 ? 'N' : 'X'; localStorage.setItem('tarot_tom', JSON.stringify(TOM)) } } catch (e) {} // teste de tom: N normal × X Jeff sem filtro
 const MODO = ['cigano', 'dia', 'sim'].includes(new URLSearchParams(location.search).get('m')) ? new URLSearchParams(location.search).get('m') : 'tarot';

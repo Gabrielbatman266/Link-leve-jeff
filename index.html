@@ -504,7 +504,7 @@ sz();addEventListener('resize',sz);
 (function dr(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='#fff';for(const s of st){if(!still)s.p+=s.s;cx.globalAlpha=.3+.7*Math.abs(Math.sin(s.p));cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}if(!still)requestAnimationFrame(dr)})();
 
 /* teste A/B da bio: R = roleta no topo × S = sem roleta (sorteio fixo por aparelho) */
-var BIO = null; try { BIO = JSON.parse(localStorage.getItem('tarot_bio')); if (BIO !== 'R' && BIO !== 'S') { BIO = Math.random() < .5 ? 'R' : 'S'; localStorage.setItem('tarot_bio', JSON.stringify(BIO)) } } catch (e) { BIO = 'S' }
+var BIO = 'S'; try { localStorage.setItem('tarot_bio', JSON.stringify(BIO)) } catch (e) {} // 01/12: teste da roleta encerrado, sem roleta no topo (S) venceu
 (function () {
   const ev = () => { try { window.umami && window.umami.track('bio-variante', { bio: BIO }) } catch (e) {} }; setTimeout(ev, 1500);
   if (BIO !== 'R') return;
