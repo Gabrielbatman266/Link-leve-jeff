@@ -173,6 +173,9 @@ label.f input:focus{outline:none;border-color:var(--gold)}
 .dsItem{display:flex;gap:12px;align-items:center;width:100%;margin-top:12px;padding:14px;border-radius:18px;border:1px solid rgba(255,143,208,.45);background:rgba(22,16,52,.85);color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer}.dsItem>span:first-child{font-size:1.7rem}.dsItem small{display:block;color:var(--soft);font-size:.84rem}.dsItem .ar{margin-left:auto;color:var(--gold2)}
 .seta{display:inline-block;animation:seta 1.4s ease-in-out infinite}@keyframes seta{50%{transform:translateX(4px)}}
 .box.carta p{font-family:'Cormorant Garamond',serif;font-size:1.22rem;line-height:1.45;color:#fff;font-style:italic}
+.modoCartao .soPix{display:none!important}.soCartao{display:none!important}.modoCartao .soCartao{display:block!important}h2 .soPix,.modoCartao h2 .soCartao{display:inline!important}
+.btn.cartao{background:linear-gradient(180deg,#2b2160,#1a1340);border:1px solid rgba(180,140,255,.6);color:#fff;margin-top:10px}
+.cartaoTxt{margin-top:10px;padding:12px;border-radius:14px;background:rgba(180,140,255,.12);border:1px solid rgba(180,140,255,.4);color:var(--soft)}
 </style>
 </head>
 <body>
@@ -379,19 +382,22 @@ label.f input:focus{outline:none;border-color:var(--gold)}
   <button class="x" data-close aria-label="Fechar">✕</button>
   <div id="p1">
     <h2 style="font-size:1.7rem"><span id="pn">Leitura completa</span> · <span id="pv">R$ 5,00</span></h2>
-    <p>Pague no Pix e escolha suas <span id="pq">5</span> cartas na hora.</p>
+    <p id="pqTxt">Pague no Pix e escolha suas <span id="pq">5</span> cartas na hora.</p>
     <input id="email" type="hidden">
     <p class="perr" id="perr"></p>
     <button class="btn" id="gerar">Gerar Pix</button>
   </div>
   <div id="p2" hidden>
-    <h2 style="font-size:1.7rem">Pague com Pix · <span id="pv2"></span></h2>
-    <ol class="passos"><li><b>Copie</b> o código no botão abaixo</li><li>Abra o <b>app do banco</b> → <b>Pix</b> → <b>Pix Copia e Cola</b></li><li>Pague e <b>volte pra esta página</b>: a leitura libera sozinha</li></ol>
-    <button class="btn" id="copiar">📋 Copiar código Pix</button>
-    <div class="pixbox" id="code"></div>
+    <h2 style="font-size:1.7rem"><span class="soPix">Pague com Pix</span><span class="soCartao">Pagamento no cartão</span> · <span id="pv2"></span></h2>
+    <p class="cartaoTxt soCartao">💳 Você está pagando no <b>cartão</b> pelo Mercado Pago. Assim que aprovar, libera aqui sozinho.</p>
+    <a class="btn ghost soCartao" id="cartaoVolta" href="#">Abrir o pagamento no cartão de novo</a>
+    <ol class="passos soPix"><li><b>Copie</b> o código no botão abaixo</li><li>Abra o <b>app do banco</b> → <b>Pix</b> → <b>Pix Copia e Cola</b></li><li>Pague e <b>volte pra esta página</b>: a leitura libera sozinha</li></ol>
+    <button class="btn soPix" id="copiar">📋 Copiar código Pix</button>
+    <button class="btn cartao soPix" id="cartaoBtn" hidden>💳 Prefere cartão? Pague em até 12x</button>
+    <div class="pixbox soPix" id="code"></div>
     <p class="mini">O recebedor aparece como <b>Gabriel Faria</b> (Jeff Insane), pelo Mercado Pago.</p>
     <p class="gar">🛡️ <b>Garantia de 7 dias:</b> não gostou? Me chama no WhatsApp que eu devolvo o seu Pix, sem pergunta.</p>
-    <details class="qrd"><summary>Vai pagar por outro celular? Mostrar QR Code</summary><div class="qr" id="qr"></div></details>
+    <details class="qrd soPix"><summary>Vai pagar por outro celular? Mostrar QR Code</summary><div class="qr" id="qr"></div></details>
     <div class="wait"><span class="spin"></span><span id="w">Aguardando o pagamento…</span></div>
     <button class="link" id="japaguei">Já paguei, verificar agora</button>
     <button class="link dim" id="trocar">Trocar de leitura / gerar outro Pix</button>
@@ -686,7 +692,7 @@ async function abrirPagamento(tipo) {
   if (pend) { mostrarPix(pend); return }
   compraTipo = TIPOS_PAGOS.includes(tipo) ? tipo : 'completa'; track('tarot-clicou-pagar', { tipo: compraTipo });
   $('pn').textContent = { sim3: '3 perguntas sim ou não', resposta: 'Sim ou não + quando', completa: 'Leitura completa', profunda: 'Cruz Celta · 10 cartas', cigano: 'Mesa cigana · 9 cartas', pacote: 'Pacote 3 leituras' }[compraTipo];
-  $('pq').parentElement.innerHTML = compraTipo === 'sim3' ? 'Pague no Pix: esta resposta abre na hora e sobram 2 perguntas guardadas aqui.' : compraTipo === 'resposta' ? 'Pague no Pix e a resposta sobre as suas cartas aparece na hora.' : compraTipo === 'pacote' ? 'Pague no Pix e use as 3 leituras completas quando quiser.' : 'Pague no Pix e escolha suas <span id="pq">' + QTD[compraTipo] + '</span> cartas na hora.';
+  $('pqTxt').innerHTML = compraTipo === 'sim3' ? 'Pague no Pix: esta resposta abre na hora e sobram 2 perguntas guardadas aqui.' : compraTipo === 'resposta' ? 'Pague no Pix e a resposta sobre as suas cartas aparece na hora.' : compraTipo === 'pacote' ? 'Pague no Pix e use as 3 leituras completas quando quiser.' : 'Pague no Pix e escolha suas <span id="pq">' + QTD[compraTipo] + '</span> cartas na hora.';
   $('p1').hidden = false; $('p2').hidden = true; precosAtuais().then(p => $('pv').textContent = brl(p[compraTipo]));
   $('email').value = LS.g('email') || '';
   if (tipo) $('gerar').click(); // Pix direto, sem tela extra
@@ -707,7 +713,7 @@ let poll = null; const entregues = new Set();
 async function checar(o) {
   if (entregues.has(o.id)) return 'pago';
   if (Date.now() - o.t > PEND_MS) { descartarPend(); $('w').textContent = 'O Pix expirou. Feche e gere outro.'; return 'falhou' }
-  try { const j = await api('/api/pedido/' + o.id);
+  try { const j = await api('/api/pedido/' + o.id); if (o.cartao && j.detalhe === 'recusado') $('w').textContent = 'O cartão foi recusado. Toque em “Abrir o pagamento no cartão de novo” e tente outro cartão.';
     if (j.status === 'pago') { entregar(o); return 'pago' }
     if (['failed', 'refunded'].includes(j.status)) { descartarPend(); $('w').textContent = 'Esse pagamento não foi concluído. Gere um Pix novo.'; return 'falhou' } } catch (e) {}
   return 'esperando';
@@ -727,7 +733,21 @@ function mostrarPix(o) {
   $('qr').innerHTML = o.qr ? '<img alt="QR Code do Pix" src="data:image/png;base64,' + o.qr + '">' : '';
   $('w').textContent = 'Aguardando o pagamento…'; clearInterval(poll);
   poll = setInterval(() => checar(o), 4000);
+  modoPag(o);
 }
+
+/* cartão de crédito (Checkout Pro do Mercado Pago, até 12x) */
+function modoPag(o) {
+  $('p2').classList.toggle('modoCartao', !!o.cartao); $('cartaoBtn').hidden = !!o.cartao || !(+o.valor >= 15);
+  if (o.cartao) { $('cartaoVolta').href = o.init || '#'; $('w').textContent = 'Confirmando o pagamento no cartão…'; }
+}
+$('cartaoBtn').onclick = async () => {
+  const p = pendAtivo(); if (!p) return; const b = $('cartaoBtn'); b.disabled = true; b.textContent = 'Abrindo o pagamento no cartão…';
+  try { const j = await api('/api/cartao', { tipo: (p => p.tipo || 'completa')(p), v: typeof FUNIL !== 'undefined' ? FUNIL : 'P', bio: typeof BIO !== 'undefined' ? BIO : null, tom: typeof TOM !== 'undefined' ? TOM : null, fidelidade: LS.g('fid'), volta: location.href.split('#')[0].replace(/[?&](dono|mockcartao|collection_id|collection_status|payment_id|status|external_reference|payment_type|merchant_order_id|preference_id|site_id|processing_mode|merchant_account_id)=[^&]*/g, '').replace(/[?&]$/, '') });
+    const o = { ...p, id: j.pedido, pix: '', qr: '', baralho: j.baralho, chave: j.chave, dossie: j.dossie || null, valor: j.valor, cartao: true, init: j.init_point, t: Date.now() };
+    LS.s('pend', o); track('tarot-cartao', { valor: j.valor }); location.href = j.init_point }
+  catch (e) { b.disabled = false; b.textContent = '💳 Prefere cartão? Pague em até 12x'; toast(e.message || 'Não deu pra abrir o cartão agora. Use o Pix.') }
+};
 $('japaguei').onclick = async () => { const p = pendAtivo(); if (!p) return; $('w').textContent = 'Verificando…'; const r = await checar(p); if (r === 'esperando') { $('w').textContent = 'Ainda não chegou. Pode levar alguns segundos depois de pagar.'; } track('tarot-ja-paguei') };
 $('trocar').onclick = async () => { const p = pendAtivo(); if (p && await checar(p) === 'pago') return; descartarPend(); fecharPay(); toast('Pix descartado ✦ Escolha a leitura que quiser') };
 $('pbAbrir').onclick = () => { track('tarot-pix-retomado'); abrirPagamento() };
@@ -736,7 +756,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 window.addEventListener('pageshow', () => { const p = pendAtivo(); if (p) checar(p) });
 $('copiar').onclick = () => { copy($('code').textContent, 'Código Pix copiado ✦ Cole no app do banco'); track('tarot-pix-copiado') };
 // voltou depois de pagar? continua de onde parou
-(function () { const pg = pagoGuardado(); if (pg) { S.tema = pg.tema; S.perg = pg.perg; S.nome = pg.nome; S.pessoa = pg.pessoa || ''; toast('Sua leitura paga continua aqui ✦'); entregar(pg); return } const p = pendAtivo(); if (p) { S.tema = p.tema; S.perg = p.perg; S.nome = p.nome; S.pessoa = p.pessoa || ''; track('tarot-pix-voltou'); abrirPagamento() } })();
+(function () { const pg = pagoGuardado(); if (pg) { S.tema = pg.tema; S.perg = pg.perg; S.nome = pg.nome; S.pessoa = pg.pessoa || ''; toast('Sua leitura paga continua aqui ✦'); entregar(pg); return } const p = pendAtivo(); if (p) { S.tema = p.tema; S.perg = p.perg; S.nome = p.nome; S.pessoa = p.pessoa || ''; track('tarot-pix-voltou'); abrirPagamento(); checar(p) } })();
 
 /* degrau R$ 1,99: resposta sobre as mesmas cartas */
 async function abrirResposta(o) {

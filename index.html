@@ -155,6 +155,9 @@ footer{margin-top:28px;color:var(--dim);font-size:.75rem;text-align:center;line-
 .bRol .rWrap{position:relative;width:min(74vw,280px);margin:14px auto 10px}.bRol .rWrap svg{width:100%;height:auto;display:block;transition:transform 5s cubic-bezier(.12,.75,.12,1);filter:drop-shadow(0 0 24px rgba(180,140,255,.35))}
 .bRol .ponteiro{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid #f5c96a;z-index:2}
 .bRes{margin-top:12px;animation:fadeUp .6s ease}.bRes .em{font-size:2.6rem;line-height:1}.bRes b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:#fff;margin-top:4px}.bRes p{color:var(--soft);font-size:.92rem;margin:6px 0 4px}@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
+.modoCartao .soPix{display:none!important}.soCartao{display:none!important}.modoCartao .soCartao{display:block!important}h3 .soPix,.modoCartao h3 .soCartao{display:inline!important}
+.btn.cartao{background:linear-gradient(180deg,#2b2160,#1a1340);border:1px solid rgba(180,140,255,.6);color:#fff;margin-top:10px}
+.cartaoTxt{margin-top:10px;padding:12px;border-radius:14px;background:rgba(180,140,255,.12);border:1px solid rgba(180,140,255,.4);color:var(--soft)}
 </style>
 </head>
 <body>
@@ -264,12 +267,15 @@ footer{margin-top:28px;color:var(--dim);font-size:.75rem;text-align:center;line-
     </form>
   </div>
   <div id="pay2" hidden>
-    <h3>Pague com Pix</h3>
-    <ol class="passos"><li><b>Copie</b> o código no botão abaixo</li><li>Abra o <b>app do banco</b> → <b>Pix</b> → <b>Pix Copia e Cola</b></li><li>Pague e <b>volte pra esta página</b>: o livro libera sozinho</li></ol>
-    <button class="btn" id="payCopy">📋 Copiar código Pix</button>
+    <h3><span class="soPix">Pague com Pix</span><span class="soCartao">Pagamento no cartão</span></h3>
+    <p class="cartaoTxt soCartao">💳 Você está pagando no <b>cartão</b> pelo Mercado Pago. Assim que aprovar, o livro libera aqui sozinho.</p>
+    <a class="btn ghost soCartao" id="cartaoVolta" href="#">Abrir o pagamento no cartão de novo</a>
+    <ol class="passos soPix"><li><b>Copie</b> o código no botão abaixo</li><li>Abra o <b>app do banco</b> → <b>Pix</b> → <b>Pix Copia e Cola</b></li><li>Pague e <b>volte pra esta página</b>: o livro libera sozinho</li></ol>
+    <button class="btn soPix" id="payCopy">📋 Copiar código Pix</button>
+    <button class="btn cartao soPix" id="cartaoBtn" type="button">💳 Prefere cartão? Pague em até 12x</button>
     <p class="gar">🛡️ <b>Garantia de 7 dias:</b> não gostou? Me chama no WhatsApp que eu devolvo o seu Pix, sem pergunta.</p>
-    <div class="pixbox"><code id="payCode"></code></div>
-    <details class="qrd"><summary>Vai pagar por outro celular? Mostrar QR Code</summary><div class="qr" id="payQr"></div></details>
+    <div class="pixbox soPix"><code id="payCode"></code></div>
+    <details class="qrd soPix"><summary>Vai pagar por outro celular? Mostrar QR Code</summary><div class="qr" id="payQr"></div></details>
     <div class="wait"><span class="spin"></span><span id="payWait">Aguardando o pagamento…</span></div>
     <button class="jp" id="payJa" type="button">Já paguei, verificar agora</button>
     <p class="note">Pagou e não liberou em 2 minutos? <a id="payHelp" href="#" target="_blank" rel="noopener">Fale comigo no WhatsApp</a>.</p>
@@ -470,7 +476,7 @@ window.barra=function(){const ps=document.getElementById('paySheet'),ver=!!pendA
 function descartarPend(){clearInterval(poll);LS.s('pend',null);barra()}
 async function checar(o){if(entregues.has(o.id))return'pago';const w=document.getElementById('payWait');
   if(Date.now()-o.t>3600e3){descartarPend();w.textContent='O Pix expirou. Feche e gere outro.';return'falhou'}
-  try{const r=await fetch(LOJA+'/api/pedido/'+o.id);const j=await r.json();
+  try{const r=await fetch(LOJA+'/api/pedido/'+o.id);const j=await r.json();if(o.cartao&&j.detalhe==='recusado')w.textContent='O cartão foi recusado. Toque em “Abrir o pagamento no cartão de novo” e tente outro cartão.';
     if(j.status==='pago'&&j.download){if(entregues.has(o.id))return'pago';entregues.add(o.id);clearInterval(poll);LS.s('pend',null);LS.s('meus',{url:j.download,t:Date.now()});paintMeus();
       document.getElementById('payDl').href=j.download;step(3);const ps=document.getElementById('paySheet');if(ps.hidden)openSheet('paySheet');barra();track('pagamento-confirmado');return'pago'}
     if(['failed','refunded','med'].includes(j.status)){descartarPend();w.textContent='Esse pagamento não foi concluído. Gere um Pix novo.';return'falhou'}}catch(e){}
@@ -479,7 +485,12 @@ function showPix(o){step(2);document.getElementById('payCode').textContent=o.pix
   document.getElementById('payHelp').href=wa('Oi, Jeff! Paguei o Pix do livro e ainda não liberou. Meu pedido: '+o.id.slice(0,8).toUpperCase());
   const box=document.getElementById('payQr');box.innerHTML='';
   if(o.qr){box.innerHTML='<img alt="QR Code do Pix" src="data:image/png;base64,'+o.qr+'">'}else loadQr().then(q=>{if(!q)return;const qr=q(0,'M');qr.addData(o.pix);qr.make();box.innerHTML=qr.createImgTag(6,0)});
-  document.getElementById('payWait').textContent='Aguardando o pagamento…';clearInterval(poll);poll=setInterval(()=>checar(o),4000)}
+  document.getElementById('payWait').textContent='Aguardando o pagamento…';clearInterval(poll);poll=setInterval(()=>checar(o),4000);modoPag(o)}
+function modoPag(o){const p2=document.getElementById('pay2');p2.classList.toggle('modoCartao',!!o.cartao);if(o.cartao){document.getElementById('cartaoVolta').href=o.init||'#';document.getElementById('payWait').textContent='Confirmando o pagamento no cartão…'}}
+document.getElementById('cartaoBtn').onclick=async()=>{const p=pendAtivo();if(!p)return;const b=document.getElementById('cartaoBtn');b.disabled=true;b.textContent='Abrindo o pagamento no cartão…';
+  try{const r=await fetch(LOJA+'/api/cartao',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:'livro',volta:location.href.split('#')[0].split('?')[0]})});const j=await r.json();if(!r.ok)throw new Error(j.erro||'Erro');
+    LS.s('pend',{...p,id:j.pedido,pix:'',qr:'',valor:j.valor,cartao:true,init:j.init_point,t:Date.now()});track('livro-cartao');location.href=j.init_point}
+  catch(e){b.disabled=false;b.textContent='💳 Prefere cartão? Pague em até 12x';toast(e.message||'Não deu pra abrir o cartão agora. Use o Pix.')}};
 document.getElementById('payJa').onclick=async()=>{const p=pendAtivo();if(!p)return;const w=document.getElementById('payWait');w.textContent='Verificando…';if(await checar(p)==='esperando')w.textContent='Ainda não chegou. Pode levar alguns segundos depois de pagar.';track('ja-paguei')};
 document.getElementById('pbAbrir').onclick=()=>{track('pix-retomado');openPay()};
 document.getElementById('pbX').onclick=async()=>{const p=pendAtivo();if(p&&await checar(p)==='pago')return;descartarPend()};
@@ -494,7 +505,7 @@ pf.addEventListener('submit',async e=>{e.preventDefault();const err=document.get
   catch(x){err.textContent='Sem conexão com o pagamento agora. Tente de novo ou compre pelo WhatsApp.'}
   finally{go.disabled=false;go.textContent='Gerar Pix de R$ 19,90'}});
 document.getElementById('payCopy').onclick=()=>{copy(document.getElementById('payCode').textContent,'Código Pix copiado ✦ Agora cole no app do banco');track('pix-copiado')};
-if(LOJA&&pendAtivo()){track('pix-voltou');openPay()}
+if(LOJA&&pendAtivo()){track('pix-voltou');openPay();checar(pendAtivo())}
 
 /* céu */
 const cv=document.getElementById('sky'),cx=cv.getContext('2d');let st=[];

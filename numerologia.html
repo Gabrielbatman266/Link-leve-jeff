@@ -154,6 +154,9 @@ label.f input:focus{outline:none;border-color:var(--gold)}
 #pendBar span{flex:1}#pendBar button{border:0;border-radius:99px;font:inherit;font-weight:800;cursor:pointer}#pbAbrir{padding:9px 16px;background:var(--gold);color:#1c1203}#pbX{background:none;color:var(--dim);padding:6px 8px}
 .preco{flex-wrap:wrap;row-gap:2px}.preco b{white-space:nowrap}.preco small{flex:1;min-width:150px}.preco .ancora{flex-basis:100%;margin-top:6px}
 .gar{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(126,224,168,.08);border:1px solid rgba(126,224,168,.35);font-size:.85rem;color:var(--soft);text-align:left}.gar b{color:#7ee0a8}.ancora{display:block;font-size:.78rem;color:var(--dim);margin-top:4px}
+.modoCartao .soPix{display:none!important}.soCartao{display:none!important}.modoCartao .soCartao{display:block!important}h2 .soPix,.modoCartao h2 .soCartao{display:inline!important}
+.btn.cartao{background:linear-gradient(180deg,#2b2160,#1a1340);border:1px solid rgba(180,140,255,.6);color:#fff;margin-top:10px}
+.cartaoTxt{margin-top:10px;padding:12px;border-radius:14px;background:rgba(180,140,255,.12);border:1px solid rgba(180,140,255,.4);color:var(--soft)}
 </style>
 </head>
 <body>
@@ -213,13 +216,16 @@ label.f input:focus{outline:none;border-color:var(--gold)}
     <button class="btn" id="gerar">Gerar Pix</button>
   </div>
   <div id="p2" hidden>
-    <h2 style="font-size:1.7rem">Pague com Pix · <span id="pv2"></span></h2>
-    <ol class="passos"><li><b>Copie</b> o código no botão abaixo</li><li>Abra o <b>app do banco</b> → <b>Pix</b> → <b>Pix Copia e Cola</b></li><li>Pague e <b>volte pra esta página</b>: o mapa libera sozinho</li></ol>
-    <button class="btn" id="copiar">📋 Copiar código Pix</button>
-    <div class="pixbox" id="code"></div>
+    <h2 style="font-size:1.7rem"><span class="soPix">Pague com Pix</span><span class="soCartao">Pagamento no cartão</span> · <span id="pv2"></span></h2>
+    <p class="cartaoTxt soCartao">💳 Você está pagando no <b>cartão</b> pelo Mercado Pago. Assim que aprovar, libera aqui sozinho.</p>
+    <a class="btn ghost soCartao" id="cartaoVolta" href="#">Abrir o pagamento no cartão de novo</a>
+    <ol class="passos soPix"><li><b>Copie</b> o código no botão abaixo</li><li>Abra o <b>app do banco</b> → <b>Pix</b> → <b>Pix Copia e Cola</b></li><li>Pague e <b>volte pra esta página</b>: o mapa libera sozinho</li></ol>
+    <button class="btn soPix" id="copiar">📋 Copiar código Pix</button>
+    <button class="btn cartao soPix" id="cartaoBtn" hidden>💳 Prefere cartão? Pague em até 12x</button>
+    <div class="pixbox soPix" id="code"></div>
     <p class="mini">O recebedor aparece como <b>Gabriel Faria</b> (Jeff Insane), pelo Mercado Pago.</p>
     <p class="gar">🛡️ <b>Garantia de 7 dias:</b> não gostou? Me chama no WhatsApp que eu devolvo o seu Pix, sem pergunta.</p>
-    <details class="qrd"><summary>Vai pagar por outro celular? Mostrar QR Code</summary><div class="qr" id="qr"></div></details>
+    <details class="qrd soPix"><summary>Vai pagar por outro celular? Mostrar QR Code</summary><div class="qr" id="qr"></div></details>
     <div class="wait"><span class="spin"></span><span id="w">Aguardando o pagamento…</span></div>
     <button class="link" id="japaguei">Já paguei, verificar agora</button>
   </div>
@@ -299,7 +305,7 @@ let poll = null; const entregues = new Set();
 async function checar(o) {
   if (entregues.has(o.id)) return 'pago';
   if (Date.now() - o.t > PEND_MS) { descartarPend(); $('w').textContent = 'O Pix expirou. Feche e gere outro.'; return 'falhou' }
-  try { const j = await api('/api/pedido/' + o.id);
+  try { const j = await api('/api/pedido/' + o.id); if (o.cartao && j.detalhe === 'recusado') $('w').textContent = 'O cartão foi recusado. Toque em “Abrir o pagamento no cartão de novo” e tente outro cartão.';
     if (j.status === 'pago') { if (entregues.has(o.id)) return 'pago'; entregues.add(o.id); clearInterval(poll); LS.s('num_pend', null); track('numero-pago', { valor: o.valor }); fechar(); toast('Pagamento confirmado ✦');
       $('nNome').value = o.nome; $('nNasc').value = o.nasc; D.nome = o.nome; D.nasc = o.nasc; calcular(o.chave); return 'pago' }
     if (['failed', 'refunded'].includes(j.status)) { descartarPend(); $('w').textContent = 'Esse pagamento não foi concluído. Gere um Pix novo.'; return 'falhou' } } catch (e) {}
@@ -308,13 +314,27 @@ async function checar(o) {
 function mostrarPix(o) {
   $('p1').hidden = true; $('p2').hidden = false; $('code').textContent = o.pix; $('pv2').textContent = brl(o.valor); $('qr').innerHTML = o.qr ? '<img alt="QR Code do Pix" src="data:image/png;base64,' + o.qr + '">' : '';
   $('w').textContent = 'Aguardando o pagamento…'; clearInterval(poll); poll = setInterval(() => checar(o), 4000);
+  modoPag(o);
 }
+
+/* cartão de crédito (Checkout Pro do Mercado Pago, até 12x) */
+function modoPag(o) {
+  $('p2').classList.toggle('modoCartao', !!o.cartao); $('cartaoBtn').hidden = !!o.cartao || !(+o.valor >= 15);
+  if (o.cartao) { $('cartaoVolta').href = o.init || '#'; $('w').textContent = 'Confirmando o pagamento no cartão…'; }
+}
+$('cartaoBtn').onclick = async () => {
+  const p = pendAtivo(); if (!p) return; const b = $('cartaoBtn'); b.disabled = true; b.textContent = 'Abrindo o pagamento no cartão…';
+  try { const j = await api('/api/cartao', { tipo: (p => 'numero')(p), v: typeof FUNIL !== 'undefined' ? FUNIL : 'P', bio: typeof BIO !== 'undefined' ? BIO : null, tom: typeof TOM !== 'undefined' ? TOM : null, fidelidade: LS.g('fid'), volta: location.href.split('#')[0].replace(/[?&](dono|mockcartao|collection_id|collection_status|payment_id|status|external_reference|payment_type|merchant_order_id|preference_id|site_id|processing_mode|merchant_account_id)=[^&]*/g, '').replace(/[?&]$/, '') });
+    const o = { ...p, id: j.pedido, pix: '', qr: '', baralho: j.baralho, chave: j.chave, dossie: j.dossie || null, valor: j.valor, cartao: true, init: j.init_point, t: Date.now() };
+    LS.s('num_pend', o); track('numero-cartao', { valor: j.valor }); location.href = j.init_point }
+  catch (e) { b.disabled = false; b.textContent = '💳 Prefere cartão? Pague em até 12x'; toast(e.message || 'Não deu pra abrir o cartão agora. Use o Pix.') }
+};
 $('japaguei').onclick = async () => { const p = pendAtivo(); if (!p) return; $('w').textContent = 'Verificando…'; if (await checar(p) === 'esperando') $('w').textContent = 'Ainda não chegou. Pode levar alguns segundos depois de pagar.'; track('numero-ja-paguei') };
 $('pbAbrir').onclick = () => { track('numero-pix-retomado'); $('nComprar').click() };
 $('pbX').onclick = async () => { const p = pendAtivo(); if (p && await checar(p) === 'pago') return; descartarPend() };
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { const p = pendAtivo(); if (p) checar(p) } });
 $('copiar').onclick = () => copy($('code').textContent, 'Código Pix copiado ✦ Cole no app do banco');
-(function () { const p = pendAtivo(); if (p) { track('numero-pix-voltou'); $('nNome').value = p.nome; $('nNasc').value = p.nasc; D.nome = p.nome; D.nasc = p.nasc; $('nComprar').click() } })();
+(function () { const p = pendAtivo(); if (p) { track('numero-pix-voltou'); $('nNome').value = p.nome; $('nNasc').value = p.nasc; D.nome = p.nome; D.nasc = p.nasc; $('nComprar').click(); checar(p) } })();
 
 /* céu */
 (function () { const c = $('sky'), x = c.getContext('2d'); let w, h, st = []; const rs = () => { w = c.width = innerWidth * devicePixelRatio; h = c.height = innerHeight * devicePixelRatio; st = Array.from({ length: 140 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.4 * devicePixelRatio, p: Math.random() * 6 })) }; rs(); addEventListener('resize', rs);
