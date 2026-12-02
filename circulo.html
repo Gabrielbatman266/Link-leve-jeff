@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Círculo do Jeff · Jeff Insane</title>
+<meta name="description" content="Círculo do Jeff: carta da semana, ritual, leitura completa todo mês, Imperatriz e grupo secreto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05040f;--ink:#ece8ff;--soft:#b9b2dd;--dim:#7d76a8;--gold:#f5c96a;--gold2:#ffe6a8;--lilac:#b48cff;--cyan:#7fe3ff;--card:rgba(22,16,52,.66);--line:rgba(180,140,255,.24);--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:17px;line-height:1.55;min-height:100vh;overflow-x:hidden}
+[hidden]{display:none!important}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.neb{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60vmax 40vmax at 85% 5%,rgba(180,100,255,.22),transparent 60%),radial-gradient(50vmax 35vmax at 0% 60%,rgba(60,140,255,.16),transparent 60%),radial-gradient(40vmax 30vmax at 70% 100%,rgba(245,201,106,.10),transparent 60%)}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:22px 18px 70px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.top a{color:var(--soft);text-decoration:none;font-weight:800;font-size:.9rem}
+.kick{color:var(--cyan);font-weight:800;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}
+h1,h2{font-family:'Cormorant Garamond',serif;line-height:1.05;background:linear-gradient(180deg,#fff,var(--gold2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:2.6rem;margin:8px 0 10px}h2{font-size:2rem;margin:4px 0 10px}
+h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold2);margin:22px 0 8px}
+p{color:var(--soft)}p b{color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:16px;padding:12px 18px;border:0;border-radius:99px;font:inherit;font-weight:800;font-size:1.05rem;color:#1c1203;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 8px 30px rgba(245,201,106,.28);cursor:pointer;text-decoration:none;text-align:center}
+.btn:active{transform:scale(.98)}.btn[disabled]{opacity:.5}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.wa{background:linear-gradient(180deg,#5cf09a,var(--wa));color:#04260f;box-shadow:0 8px 30px rgba(37,211,102,.25)}
+.link{display:block;text-align:center;margin-top:14px;color:var(--soft);font-size:.9rem;background:none;border:0;font:inherit;cursor:pointer;width:100%;text-decoration:underline}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}
+.pill{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.12em;padding:5px 10px;border-radius:99px;color:#1c1203;background:var(--gold)}
+.pill.free{color:#04260f;background:linear-gradient(180deg,#5cf09a,var(--wa))}
+.steps3{display:flex;gap:8px;margin:16px 0 4px}.steps3 div{flex:1;text-align:center;font-size:.8rem;color:var(--soft);padding:10px 6px;border-radius:14px;border:1px solid var(--line);background:var(--card)}.steps3 b{display:block;font-size:1.3rem}
+/* hero: 3 cartas */
+.heroCards{display:flex;justify-content:center;margin:18px 0 6px;height:170px}
+.heroCards .cb{width:100px;height:160px;margin:0 -14px;transform-origin:bottom center}
+.heroCards .cb:nth-child(1){transform:rotate(-12deg)}.heroCards .cb:nth-child(3){transform:rotate(12deg)}.heroCards .cb:nth-child(2){transform:translateY(-10px);z-index:1}
+/* verso da carta */
+.cb{border-radius:12px;border:1.5px solid rgba(245,201,106,.75);background:radial-gradient(circle at 50% 45%,rgba(245,201,106,.35),transparent 35%),radial-gradient(circle at 20% 15%,rgba(127,227,255,.25),transparent 30%),linear-gradient(160deg,#2a1a63,#0d0826 70%);box-shadow:0 6px 22px rgba(0,0,0,.5),inset 0 0 0 4px rgba(5,4,15,.6),inset 0 0 0 5px rgba(245,201,106,.35);position:relative;overflow:hidden}
+.cb::after{content:'✦';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--gold2);font-size:1.6rem;text-shadow:0 0 14px rgba(245,201,106,.9)}
+/* temas */
+.temas{display:grid;gap:10px;margin-top:12px}
+.tema{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;text-align:left;cursor:pointer}
+.tema span{font-size:1.6rem}.tema small{display:block;font-weight:600;color:var(--soft);font-size:.82rem}
+.tema.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,201,106,.35)}
+label.f{display:block;font-size:.85rem;font-weight:800;color:var(--soft);margin-top:14px}
+label.f input{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;font-weight:600;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(5,4,15,.6);color:var(--ink)}
+label.f input:focus{outline:none;border-color:var(--gold)}
+/* respiração */
+.breath{display:flex;flex-direction:column;align-items:center;margin:26px 0 10px}
+.orb{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(245,201,106,.55),rgba(180,140,255,.25) 55%,transparent 70%);box-shadow:0 0 60px rgba(245,201,106,.25);transform:scale(.55);transition:transform 4s ease-in-out}
+.orb.in{transform:scale(1)}
+.bt{margin-top:18px;font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--gold2);min-height:2.2em;text-align:center}
+.cnt{color:var(--dim);font-weight:800;font-size:.85rem}
+/* mesa de cartas */
+.mesa{position:relative;margin:14px -18px 0;height:250px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.mesa::-webkit-scrollbar{display:none}
+.trilho{position:relative;height:100%;width:calc(var(--n,78) * 26px + 120px)}
+.mesa .cb{position:absolute;bottom:30px;width:78px;height:124px;cursor:pointer;transition:transform .25s,box-shadow .25s,bottom .25s;-webkit-tap-highlight-color:transparent}
+.mesa .cb.sel{bottom:90px;box-shadow:0 0 24px rgba(245,201,106,.9),inset 0 0 0 4px rgba(5,4,15,.6),inset 0 0 0 5px rgba(245,201,106,.7)}
+.mesa .cb.sel::before{content:attr(data-n);position:absolute;top:6px;left:8px;z-index:2;font-weight:800;color:#1c1203;background:var(--gold);border-radius:99px;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.shuffle .cb{animation:shf .5s ease-in-out 3 alternate}
+@keyframes shf{to{transform:translateX(var(--dx)) rotate(var(--dr))}}
+.esc{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.esc b{color:var(--gold2)}
+.hint{font-size:.85rem;color:var(--dim);text-align:center;margin-top:4px}
+/* revelação */
+.spread{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:16px 0 4px}
+.slot{width:96px;text-align:center}
+.slot small{display:block;font-size:.72rem;color:var(--soft);line-height:1.25;margin-top:6px;min-height:2.5em}
+.flip{width:96px;height:152px;perspective:800px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .cb,.flip .cf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cf{transform:rotateY(180deg);border-radius:12px;border:1.5px solid rgba(245,201,106,.85);background:radial-gradient(circle at 50% 40%,rgba(245,201,106,.25),transparent 45%),linear-gradient(170deg,#1d1450,#09061c);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 6px;box-shadow:0 0 22px rgba(245,201,106,.25)}
+.cf .nu{font-family:'Cormorant Garamond',serif;color:var(--gold2);font-size:.95rem}
+.cf .sy{font-size:2.3rem;color:var(--gold2);text-shadow:0 0 18px rgba(245,201,106,.7);line-height:1}
+.cf .no{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:.92rem;line-height:1.05;color:#fff}
+.cf.inv .sy{transform:rotate(180deg)}
+.cf.copas{background:radial-gradient(circle at 50% 40%,rgba(127,227,255,.25),transparent 45%),linear-gradient(170deg,#132a52,#09061c)}
+.cf.ouros{background:radial-gradient(circle at 50% 40%,rgba(245,201,106,.32),transparent 45%),linear-gradient(170deg,#3a2a12,#09061c)}
+.cf.espadas{background:radial-gradient(circle at 50% 40%,rgba(200,210,255,.25),transparent 45%),linear-gradient(170deg,#262b45,#09061c)}
+.cf.paus{background:radial-gradient(circle at 50% 40%,rgba(255,140,90,.28),transparent 45%),linear-gradient(170deg,#3e1a1a,#09061c)}
+.flip.pulse{animation:pl 1.4s ease-in-out infinite}@keyframes pl{50%{filter:drop-shadow(0 0 14px rgba(245,201,106,.9))}}
+.tagInv{display:inline-block;font-size:.7rem;font-weight:800;color:var(--cyan);border:1px solid rgba(127,227,255,.5);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.ci{border-left:3px solid var(--gold);padding:4px 0 4px 12px;margin-top:14px}
+.ci .ps{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.ci .nm{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;color:#fff}
+.ci p{margin-top:2px}
+.intu{border:1px dashed rgba(245,201,106,.6);background:rgba(245,201,106,.06)}
+.chave{background:linear-gradient(140deg,rgba(245,201,106,.16),rgba(180,140,255,.1));border-color:rgba(245,201,106,.5)}
+.chave p{color:var(--ink)}
+.aviso{font-size:.78rem;color:var(--dim);margin-top:16px;text-align:center}
+/* oferta / funil */
+.oferta{border:1px solid rgba(245,201,106,.6);background:linear-gradient(160deg,rgba(245,201,106,.12),rgba(22,16,52,.8) 60%);border-radius:22px;padding:18px;margin-top:22px}
+.oferta ul{list-style:none;margin:10px 0 0}.oferta li{padding:4px 0 4px 26px;position:relative;color:var(--soft)}.oferta li::before{content:'✦';position:absolute;left:4px;color:var(--gold)}
+.preco{display:flex;align-items:baseline;gap:10px;margin-top:10px}.preco b{font-size:2rem;color:var(--gold2);font-family:'Cormorant Garamond',serif}
+.preco small{color:var(--soft)}
+.prox{font-size:.82rem;color:var(--cyan);margin-top:4px}
+.upsell{display:flex;gap:14px;align-items:center;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--card);margin-top:12px;color:var(--ink);text-decoration:none;cursor:pointer;font:inherit;text-align:left;width:100%}
+.upsell .ic{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:rgba(255,255,255,.06)}
+.upsell b{display:block}.upsell small{color:var(--soft);font-size:.82rem;font-weight:600}
+.upsell .ar{margin-left:auto;color:var(--gold);font-size:1.4rem}
+.cad{color:var(--gold2);font-weight:800;filter:drop-shadow(0 0 8px rgba(245,201,106,.5))}
+.lock .locks{list-style:none;margin-top:8px}.lock .locks li{padding:5px 0;color:var(--soft)}
+.planos{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.plano{display:block;border:1px solid rgba(245,201,106,.5);background:linear-gradient(160deg,rgba(245,201,106,.1),rgba(22,16,52,.85) 60%);border-radius:22px;padding:16px}
+.plano.destaque{border-color:rgba(180,140,255,.8);background:linear-gradient(160deg,rgba(180,140,255,.22),rgba(22,16,52,.88) 60%);box-shadow:0 0 30px rgba(180,140,255,.18)}
+.phead{display:flex;gap:12px;align-items:center}.pico{flex:none;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(255,255,255,.07)}
+.phead h3{margin:6px 0 0;font-size:1.45rem;line-height:1.1}
+.gancho{margin:10px 0 4px;font-style:italic;color:var(--gold2)}
+.lks{list-style:none;margin:6px 0 0}.lks li{padding:5px 0;color:var(--soft);font-size:.95rem;border-bottom:1px dashed rgba(180,140,255,.15)}.lks li:last-child{border:0}
+.pfoot{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.pfoot .preco{margin:0}
+.pill.roxo{background:var(--lilac);color:#1a0b3a}
+.sim{display:flex;gap:14px;align-items:center}.sim .r{flex:none;font-weight:800;font-size:.95rem;padding:10px 14px;border-radius:14px;background:var(--gold);color:#1c1203;text-align:center;line-height:1.1}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lilac),var(--gold))}
+.eln{display:flex;justify-content:space-between;font-size:.85rem;color:var(--soft);font-weight:800;text-transform:capitalize}
+.rit label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(180,140,255,.12);color:var(--soft);cursor:pointer}
+.rit input{margin-top:5px;accent-color:#f5c96a;width:18px;height:18px;flex:none}
+.rit input:checked+span{text-decoration:line-through;opacity:.6}
+.guia{display:flex;gap:14px;align-items:center}.guia .sy{flex:none;width:64px;height:96px;border-radius:10px;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--gold2);background:linear-gradient(170deg,#1d1450,#09061c)}
+.ci .tm{color:var(--gold2);font-size:.95rem;margin-top:4px}
+.diaMini{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;border:1px solid rgba(245,201,106,.45);background:linear-gradient(120deg,rgba(245,201,106,.12),var(--card) 60%);color:var(--ink);text-decoration:none;margin-bottom:14px}
+.diaMini span:first-child{font-size:1.6rem}.diaMini small{display:block;color:var(--soft);font-size:.82rem}.diaMini .ar{margin-left:auto;color:var(--gold);font-size:1.4rem}
+.cred{border-color:rgba(37,211,102,.5)}
+.mais{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mais a{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:800;font-size:.95rem}
+.mais a span{font-size:1.6rem}.mais a small{color:var(--soft);font-weight:600;font-size:.78rem}
+.streak{text-align:center;color:var(--gold2);font-weight:800;margin-top:8px}
+.cf.cig{background:radial-gradient(circle at 50% 40%,rgba(255,143,208,.25),transparent 45%),linear-gradient(170deg,#3a1440,#09061c)}
+.cf.cig .sy{font-size:2rem;text-shadow:none}
+/* folha de pagamento */
+.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.65)}
+.sh{position:relative;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:#120c2c;border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;padding:18px 18px 30px;animation:sl .35s ease-out}
+@keyframes sl{from{transform:translateY(40px);opacity:0}}
+.x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.1rem;cursor:pointer}
+.qr{display:flex;justify-content:center;margin:14px 0}.qr img{width:210px;height:210px;border-radius:14px;background:#fff;padding:10px}
+.pixbox{max-height:84px;overflow:auto;padding:10px 12px;border-radius:12px;background:rgba(5,4,15,.6);border:1px solid var(--line);font-size:.72rem;word-break:break-all;color:var(--soft);font-family:monospace}
+.wait{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:14px;font-size:.9rem;color:var(--soft)}
+.spin{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--gold);animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.perr{color:#ff9db2;font-size:.85rem;min-height:1.2em;margin-top:6px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:#1d1546;border:1px solid var(--gold);color:var(--ink);padding:10px 18px;border-radius:99px;font-weight:800;font-size:.9rem;transition:.3s;z-index:40;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.fade{animation:fd .5s ease-out}@keyframes fd{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.num{display:flex;gap:14px;align-items:center}.num .big{flex:none;width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:#1c1203;background:radial-gradient(circle at 35% 30%,#fff4cf,var(--gold) 70%);box-shadow:0 0 30px rgba(245,201,106,.45)}
+.num h4{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:#fff}
+.sec{border-left:3px solid var(--gold);padding:6px 0 6px 12px;margin-top:14px}.sec b{display:block;color:var(--gold2);font-family:'Cormorant Garamond',serif;font-size:1.25rem}
+.passos{margin:10px 0 0;padding-left:1.3em;color:var(--soft);line-height:1.5}.passos li{margin:4px 0}.passos b{color:var(--ink)}
+.mini{font-size:.82rem;color:var(--dim);margin-top:10px}.qrd{margin-top:10px;color:var(--soft);font-size:.9rem}.qrd summary{cursor:pointer}#japaguei{color:var(--gold2);font-weight:700}
+#pendBar[hidden]{display:none!important}#pendBar{position:fixed;left:10px;right:10px;bottom:12px;z-index:60;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;border-radius:16px;background:rgba(22,16,52,.96);border:1px solid var(--gold);box-shadow:0 10px 40px rgba(0,0,0,.6);font-size:.92rem;color:var(--ink)}
+#pendBar span{flex:1}#pendBar button{border:0;border-radius:99px;font:inherit;font-weight:800;cursor:pointer}#pbAbrir{padding:9px 16px;background:var(--gold);color:#1c1203}#pbX{background:none;color:var(--dim);padding:6px 8px}
+
+:root{--rose:#ff8fd0;--venus:#7ee0a8}
+.neb2{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60vmax 40vmax at 50% 0%,rgba(255,143,208,.18),transparent 60%),radial-gradient(40vmax 30vmax at 100% 80%,rgba(126,224,168,.12),transparent 60%)}
+.emb{display:block;width:170px;height:170px;margin:14px auto 4px;filter:drop-shadow(0 0 24px rgba(255,143,208,.45))}
+.emb.resp{animation:resp 8s ease-in-out infinite}@keyframes resp{0%,100%{transform:scale(.92)}50%{transform:scale(1.06)}}
+.kick.r{color:var(--rose)}
+.lista7{list-style:none;margin-top:10px}.lista7 li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);color:var(--soft)}.lista7 li b{color:var(--ink)}.lista7 li span{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#1c1203;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.inclui{list-style:none;margin-top:8px}.inclui li{padding:6px 0 6px 26px;position:relative;color:var(--soft)}.inclui li::before{content:'✦';position:absolute;left:4px;color:var(--rose)}.inclui b{color:var(--ink)}
+.oferta{text-align:center;border-color:rgba(255,143,208,.55);background:linear-gradient(160deg,rgba(255,143,208,.16),var(--card) 60%)}
+.oferta .pr{font-family:'Cormorant Garamond',serif;font-size:2.6rem;color:var(--gold2);line-height:1}.oferta small{display:block;color:var(--dim);margin-top:4px}
+.nota{font-size:.82rem;color:var(--dim);margin-top:14px;text-align:center}
+.amostra{margin-top:14px;padding:14px;border-radius:16px;border:1px dashed rgba(255,143,208,.5);text-align:center;color:var(--ink);font-family:'Cormorant Garamond',serif;font-size:1.35rem;min-height:3.2em;display:flex;align-items:center;justify-content:center}
+/* área da ativação */
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}.dots i{width:30px;height:6px;border-radius:9px;background:var(--line)}.dots i.f{background:var(--rose)}.dots i.h{background:var(--gold)}
+.dtabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}.dtabs button{flex:none;min-width:46px;padding:8px 10px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--soft);font:inherit;font-weight:800;cursor:pointer}.dtabs button.on{background:var(--gold);color:#1c1203;border-color:var(--gold)}.dtabs button[disabled]{opacity:.35}
+.dia h2{margin-top:6px}.foco{color:var(--rose);font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.bloco{margin-top:12px;padding:14px;border-radius:16px;background:rgba(5,4,15,.45);border:1px solid var(--line)}.bloco h4{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin-bottom:6px}.bloco p{color:var(--ink)}
+.decreto{text-align:center;font-family:'Cormorant Garamond',serif;font-size:1.6rem;line-height:1.2;color:#fff;border-color:rgba(245,201,106,.6);background:linear-gradient(160deg,rgba(245,201,106,.14),rgba(5,4,15,.45))}
+.cuid{font-size:.88rem;color:var(--soft)!important}
+textarea{width:100%;min-height:90px;margin-top:8px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(5,4,15,.6);color:var(--ink);font:inherit;font-size:1rem;resize:vertical}
+textarea:focus{outline:none;border-color:var(--rose)}
+.feito{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:14px;padding:14px;border-radius:16px;border:1px solid var(--line);font-weight:800;cursor:pointer}.feito input{width:22px;height:22px;accent-color:var(--rose)}
+.egr{text-align:center;color:var(--rose);font-size:.9rem;margin-top:8px;min-height:1.3em}
+#sosBtn{position:fixed;right:14px;bottom:16px;z-index:30;padding:13px 18px;border-radius:99px;border:1px solid var(--rose);background:rgba(40,12,40,.94);color:#fff;font:inherit;font-weight:800;box-shadow:0 8px 30px rgba(255,143,208,.35);cursor:pointer}
+#sos{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,#3a0f36,#05040f 75%)}
+#sos p{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:#fff;max-width:420px;line-height:1.2;margin-top:10px}#sos .resp-t{color:var(--rose);font-weight:800;letter-spacing:.2em;font-size:.8rem;margin-top:16px;text-transform:uppercase}
+details.ab{margin-top:12px}details.ab summary{cursor:pointer;font-weight:800;color:var(--gold2)}details.ab p,details.ab li{margin-top:8px;color:var(--soft)}details.ab ul{padding-left:1.2em}
+@media print{#sky,.neb,.neb2,#sosBtn,.top,.dtabs,.dots,.feito,.egr,.noprint,#toast{display:none!important}body{background:#fff;color:#000}.box,.bloco{border:1px solid #999;background:none}p,.bloco p,h2,h3,h4{color:#000!important;-webkit-text-fill-color:#000}.dia{page-break-after:always;display:block!important}}
+.carta{display:flex;justify-content:center;margin:16px 0 8px}.carta img{width:min(62%,250px);height:auto;border-radius:14px;box-shadow:0 0 0 1px rgba(245,201,106,.6),0 0 50px rgba(255,143,208,.45);animation:resp 8s ease-in-out infinite}
+.sosCarta{width:min(48vw,200px);border-radius:12px;box-shadow:0 0 50px rgba(255,143,208,.55);animation:resp 8s ease-in-out infinite}
+.sigBox{color:var(--gold);display:flex;justify-content:center;margin:10px 0}.sigBox .sig{width:200px;height:200px;filter:drop-shadow(0 0 14px rgba(245,201,106,.55))}.sigBox.borr .sig{filter:blur(5px) drop-shadow(0 0 14px rgba(245,201,106,.55));opacity:.8}
+.preco{flex-wrap:wrap;row-gap:2px}.preco b{white-space:nowrap}.preco small{flex:1;min-width:150px}.preco .ancora{flex-basis:100%;margin-top:6px}
+.gar{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(126,224,168,.08);border:1px solid rgba(126,224,168,.35);font-size:.85rem;color:var(--soft);text-align:left}.gar b{color:#7ee0a8}.ancora{display:block;font-size:.78rem;color:var(--dim);margin-top:4px}
+.modoCartao .soPix{display:none!important}.soCartao{display:none!important}.modoCartao .soCartao{display:block!important}h2 .soPix,.modoCartao h2 .soCartao{display:inline!important}
+.btn.cartao{background:linear-gradient(180deg,#2b2160,#1a1340);border:1px solid rgba(180,140,255,.6);color:#fff;margin-top:10px}
+.cartaoTxt{margin-top:10px;padding:12px;border-radius:14px;background:rgba(180,140,255,.12);border:1px solid rgba(180,140,255,.4);color:var(--soft)}
+
+.planos2{display:grid;gap:12px;margin-top:12px}.pl2{position:relative;padding:16px;border-radius:20px;border:1px solid var(--line);background:rgba(22,16,52,.85);text-align:left}.pl2.pl2x{border:1.5px solid var(--gold);background:linear-gradient(160deg,rgba(245,201,106,.14),rgba(22,16,52,.9) 55%)}
+.pl2 .tg{position:absolute;top:-10px;right:14px;padding:3px 10px;border-radius:99px;background:var(--gold);color:#1c1203;font-size:.72rem;font-weight:800}
+.pl2 b.v{display:block;font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold2);line-height:1}.pl2 small{color:var(--dim)}.pl2 .btn{margin-top:10px}
+.venc{padding:12px 14px;border-radius:14px;margin-top:10px;font-weight:700}.venc.ok{background:rgba(126,224,168,.1);border:1px solid rgba(126,224,168,.4);color:#7ee0a8}.venc.av{background:rgba(245,201,106,.12);border:1px solid var(--gold);color:var(--gold2)}.venc.fim{background:rgba(255,120,120,.12);border:1px solid #ff8a8a;color:#ffb0b0}
+.cartaS{text-align:center}.cartaS h3{margin:4px 0}.cartaS .af{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:#fff;margin-top:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><div class="neb"></div><div class="neb2"></div>
+<main>
+  <div class="top"><a href="./">‹ Jeff Insane</a><span class="kick r">Círculo do Jeff</span></div>
+
+  <section id="venda">
+    <span class="pill" style="background:linear-gradient(90deg,var(--gold2),var(--gold));color:#1c1203">✨ ASSINATURA</span>
+    <h1 style="margin-top:10px">Todo mês, o Jeff com você</h1>
+    <p>Pra quem quer parar de viver na dúvida e manter a energia lá em cima, <b>toda semana</b>, sem ficar sozinha(o) nisso.</p>
+    <div class="box">
+      <h3 style="margin-top:0">O que você recebe</h3>
+      <ul class="inclui">
+        <li><b>Carta da semana do Círculo:</b> toda segunda, a energia da semana com conselho e afirmação</li>
+        <li><b>Ritual da semana:</b> uma prática simples pra fazer em casa, nova toda semana</li>
+        <li><b>Recado do Jeff:</b> um empurrão de lei da suposição pra semana</li>
+        <li><b>1 leitura completa por mês</b> (5 cartas, 30 dias, carta pra você), inclusa</li>
+        <li><b>Ativação da Imperatriz · 7 dias</b>, inclusa</li>
+        <li><b>Grupo secreto no WhatsApp</b> com quem está no Círculo</li>
+      </ul>
+      <p class="dsSoma" style="margin-top:10px;color:var(--dim)">Só a leitura completa e a Imperatriz já sairiam <s>R$ 37,80</s> separadas, no primeiro mês.</p>
+    </div>
+    <div class="planos2">
+      <div class="pl2"><small>30 dias</small><b class="v" id="p1v">R$ 29,90</b><small>Pix ou cartão · renova quando quiser</small><button class="btn" data-plano="circulo">✨ Entrar no Círculo</button></div>
+      <div class="pl2 pl2x"><span class="tg">MELHOR PREÇO</span><small>3 meses</small><b class="v" id="p3v">R$ 79,90</b><small>sai R$ 26,63 por mês · Pix ou cartão até 12x</small><button class="btn" data-plano="circulo3">✨ Entrar por 3 meses</button></div>
+    </div>
+    <p class="gar">🛡️ <b>Garantia de 7 dias:</b> não gostou? Me chama no WhatsApp que eu devolvo o seu pagamento, sem pergunta.</p>
+    <p class="nota">Não é renovação automática: você só paga de novo se quiser continuar. A gente te avisa aqui 5 dias antes de vencer.</p>
+    <button class="link" id="jaSou">Já sou do Círculo</button>
+  </section>
+
+  <section id="area" hidden>
+    <span class="pill" style="background:linear-gradient(90deg,var(--gold2),var(--gold));color:#1c1203">✨ CÍRCULO DO JEFF</span>
+    <h1 style="margin-top:10px;font-size:2.2rem">Bem-vinda(o) ao Círculo</h1>
+    <div class="venc ok" id="venc"></div>
+    <div id="renovar" hidden><div class="planos2"><div class="pl2"><small>+30 dias</small><b class="v" id="r1v">R$ 29,90</b><button class="btn" data-plano="circulo">Renovar 30 dias</button></div><div class="pl2 pl2x"><span class="tg">MELHOR PREÇO</span><small>+3 meses</small><b class="v" id="r3v">R$ 79,90</b><button class="btn" data-plano="circulo3">Renovar 3 meses</button></div></div></div>
+    <div id="conteudo">
+      <div class="box"><h3 style="margin-top:0">💬 Recado do Jeff</h3><p id="recado" style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#fff;line-height:1.35"></p></div>
+      <div class="box cartaS"><span class="foco" id="semana"></span><h3 id="cNome"></h3><p id="cTxt"></p><p style="margin-top:8px"><b>Conselho:</b> <span id="cCons"></span></p><p class="af" id="cAf"></p></div>
+      <div class="box"><h3 style="margin-top:0">🕯️ Ritual da semana: <span id="rT"></span></h3><p id="rX"></p></div>
+      <div class="box"><h3 style="margin-top:0">🔮 Sua leitura completa do mês</h3><p id="leitTxt">5 cartas, os próximos 30 dias e uma carta escrita pra você.</p><button class="btn" id="leitBtn">Fazer a minha leitura do mês</button></div>
+      <div class="box"><h3 style="margin-top:0">👑 Ativação da Imperatriz</h3><p>7 dias pra sair do lugar de quem corre atrás. Inclusa no Círculo.</p><button class="btn ghost" id="impBtn">Abrir a Imperatriz</button></div>
+      <div class="box"><h3 style="margin-top:0">💬 Grupo secreto</h3><p id="grTxt"></p><a class="btn ghost" id="grBtn" href="#" target="_blank" rel="noopener" hidden>Entrar no grupo do Círculo</a></div>
+      <button class="btn ghost" id="guardar">🔗 Guardar o meu acesso (abrir em outro celular)</button>
+    </div>
+  </section>
+</main>
+<div class="sheet" id="pay" hidden><div class="sh" role="dialog" aria-label="Pagar o Círculo">
+  <button class="x" data-close aria-label="Fechar">✕</button>
+  <div id="p1">
+    <h2 style="font-size:1.7rem">Círculo do Jeff · <span id="pv">R$ 29,90</span></h2>
+    <p>Pague e o seu acesso começa na hora, aqui mesmo.</p>
+    <input id="email" type="hidden">
+    <p class="perr" id="perr"></p>
+    <button class="btn" id="gerar">Gerar Pix</button>
+  </div>
+  <div id="p2" hidden>
+    <h2 style="font-size:1.7rem"><span class="soPix">Pague com Pix</span><span class="soCartao">Pagamento no cartão</span> · <span id="pv2"></span></h2>
+    <p class="cartaoTxt soCartao">💳 Você está pagando no <b>cartão</b> pelo Mercado Pago. Assim que aprovar, libera aqui sozinho.</p>
+    <a class="btn ghost soCartao" id="cartaoVolta" href="#">Abrir o pagamento no cartão de novo</a>
+    <ol class="passos soPix"><li><b>Copie</b> o código no botão abaixo</li><li>Abra o <b>app do banco</b> → <b>Pix</b> → <b>Pix Copia e Cola</b></li><li>Pague e <b>volte pra esta página</b>: o Círculo libera sozinho</li></ol>
+    <button class="btn soPix" id="copiar">📋 Copiar código Pix</button>
+    <button class="btn cartao soPix" id="cartaoBtn" hidden>💳 Prefere cartão? Pague em até 12x</button>
+    <div class="pixbox soPix" id="code"></div>
+    <p class="mini">O recebedor aparece como <b>Gabriel Faria</b> (Jeff Insane), pelo Mercado Pago.</p>
+    <p class="gar">🛡️ <b>Garantia de 7 dias:</b> não gostou? Me chama no WhatsApp que eu devolvo o seu Pix, sem pergunta.</p>
+    <details class="qrd soPix"><summary>Vai pagar por outro celular? Mostrar QR Code</summary><div class="qr" id="qr"></div></details>
+    <div class="wait"><span class="spin"></span><span id="w">Aguardando o pagamento…</span></div>
+    <button class="link" id="japaguei">Já paguei, verificar agora</button>
+  </div>
+</div></div>
+<div id="pendBar" hidden><span>⏳ Seu pagamento de <b id="pbV"></b> ainda está esperando</span><button id="pbAbrir">Pagar</button><button id="pbX" aria-label="Descartar">✕</button></div>
+<div id="toast"></div>
+<script>
+const CFG = { loja: 'https://loja-jeff.loja-cf.workers.dev', umami: 'c77e97b7-a4ea-4600-8a2a-b5ac09d91243' };
+if (/^[0-9a-f-]{36}$/i.test(CFG.umami)) { const sc = document.createElement('script'); sc.defer = true; sc.src = 'https://cloud.umami.is/script.js'; sc.dataset.websiteId = CFG.umami; document.head.appendChild(sc); }
+let FUNIL = 'P'; try { localStorage.setItem('tarot_funil', JSON.stringify(FUNIL)) } catch (e) {}
+let BIO = null; try { BIO = JSON.parse(localStorage.getItem('tarot_bio')) } catch (e) {}
+function track(ev, d) { try { window.umami && window.umami.track(ev, { ...(d || {}), modo: 'circulo' }) } catch (e) {} }
+const $ = id => document.getElementById(id);
+const LS = { g: k => { try { return JSON.parse(localStorage.getItem('tarot_' + k)) } catch (e) { return null } }, s: (k, v) => { try { localStorage.setItem('tarot_' + k, JSON.stringify(v)) } catch (e) {} } };
+const brl = v => 'R$ ' + (+v).toFixed(2).replace('.', ',');
+const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2600) };
+async function api(p, body) { const r = await fetch(CFG.loja + p, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}); const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.erro || 'Erro'), { j, status: r.status }); return j }
+async function copy(t, ok) { try { await navigator.clipboard.writeText(t); toast(ok) } catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(ok) } catch (_) { toast('Toque e segure pra copiar') } ta.remove() } }
+const dataBR = ms => new Date(ms).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+track('circulo-abriu', { origem: new URLSearchParams(location.search).get('utm_source') || '' });
+
+/* área do membro */
+async function abrirArea() {
+  const a = LS.g('circ_acesso'); if (!a) return false;
+  $('venda').hidden = true; $('area').hidden = false; $('pendBar').hidden = true;
+  let j; try { j = await api('/api/circulo?a=' + encodeURIComponent(a)) } catch (e) {
+    if (e.j && e.j.venceu) { $('venc').className = 'venc fim'; $('venc').textContent = 'Seu acesso venceu em ' + dataBR(e.j.ate) + '. Renove pra voltar a receber tudo ✦'; $('renovar').hidden = false; $('conteudo').hidden = true; track('circulo-venceu'); return true }
+    if (e.status === 403) { LS.s('circ_acesso', null); $('area').hidden = true; $('venda').hidden = false; toast('Acesso inválido. Fale comigo no WhatsApp.'); return false }
+    toast('Sem conexão. Tente de novo.'); return true }
+  const dias = Math.ceil((j.ate - Date.now()) / 864e5);
+  $('venc').className = 'venc ' + (dias <= 5 ? 'av' : 'ok'); $('venc').textContent = dias <= 5 ? `⏳ Seu acesso vence em ${dias} dia${dias > 1 ? 's' : ''} (${dataBR(j.ate)}). Renove pra não perder a leitura do mês.` : `✦ Seu Círculo está ativo até ${dataBR(j.ate)}.`;
+  $('renovar').hidden = dias > 5; $('conteudo').hidden = false;
+  $('recado').textContent = '“' + j.recado + '”';
+  $('semana').textContent = 'Carta da semana · ' + new Date(j.semana + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'long' });
+  $('cNome').textContent = j.carta.nome + (j.carta.invertida ? ' (invertida)' : ''); $('cTxt').textContent = j.carta.texto.charAt(0).toUpperCase() + j.carta.texto.slice(1) + '. ' + (j.carta.intuicao || ''); $('cCons').textContent = j.carta.conselho; $('cAf').textContent = '“' + j.carta.afirmacao + '”';
+  $('rT').textContent = j.ritual.t; $('rX').textContent = j.ritual.x;
+  $('leitBtn').disabled = !j.leituraDisponivel; $('leitTxt').textContent = j.leituraDisponivel ? '5 cartas, os próximos 30 dias e uma carta escrita pra você.' : 'Você já fez a leitura deste mês ✦ A próxima libera no próximo mês do seu Círculo.';
+  if (j.grupo) { $('grBtn').hidden = false; $('grBtn').href = j.grupo; $('grTxt').textContent = 'Só pra quem está no Círculo. Não compartilhe o link.' } else { $('grBtn').hidden = true; $('grTxt').textContent = 'O grupo secreto abre em breve. O link aparece aqui assim que estiver pronto ✦' }
+  track('circulo-area'); return true;
+}
+$('leitBtn').onclick = async () => { $('leitBtn').disabled = true; try { const j = await api('/api/circulo/leitura', { a: LS.g('circ_acesso') }); LS.s('circ_bt', j.baralho); track('circulo-leitura'); location.href = 'tarot.html?circulo=1' } catch (e) { toast(e.message); $('leitBtn').disabled = false } };
+$('impBtn').onclick = async () => { try { const j = await api('/api/circulo/imperatriz', { a: LS.g('circ_acesso') }); track('circulo-imperatriz'); location.href = 'imperatriz.html?utm_source=circulo#im=' + encodeURIComponent(j.chave) } catch (e) { toast(e.message) } };
+$('guardar').onclick = () => { copy(location.origin + location.pathname + '#a=' + LS.g('circ_acesso'), 'Link do seu acesso copiado ✦ Guarde no WhatsApp ou nas notas'); track('circulo-guardou') };
+$('jaSou').onclick = async () => { if (!(await abrirArea())) toast('Abra o link do acesso que você guardou, ou fale comigo no WhatsApp ✦') };
+$('grBtn').onclick = () => track('circulo-grupo');
+
+/* pagamento */
+let PLANO = 'circulo';
+const PEND_MS = 3600e3, pendAtivo = () => { const p = LS.g('circ_pend'); return p && p.id && Date.now() - p.t < PEND_MS ? p : null };
+function barra() { const p = pendAtivo(), ver = !!p && $('pay').hidden && $('area').hidden; $('pendBar').hidden = !ver; if (ver) $('pbV').textContent = brl(p.valor) }
+const fechar = () => { $('pay').hidden = true; document.body.style.overflow = ''; barra() };
+let poll = null; const entregues = new Set();
+function descartarPend() { clearInterval(poll); LS.s('circ_pend', null); barra() }
+document.querySelectorAll('[data-plano]').forEach(b => b.onclick = () => { const pend = pendAtivo(); if (pend && pend.plano !== b.dataset.plano) { LS.s('circ_pend', null) } else if (pend) { abrirPay(); mostrarPix(pend); return } PLANO = b.dataset.plano; track('circulo-clicou-pagar', { plano: PLANO }); abrirPay(); $('pv').textContent = brl(PLANO === 'circulo3' ? 79.9 : 29.9); $('p1').hidden = false; $('p2').hidden = true; $('gerar').click() });
+function abrirPay() { $('pay').hidden = false; document.body.style.overflow = 'hidden'; barra() }
+document.querySelector('[data-close]').onclick = fechar; $('pay').onclick = e => { if (e.target.id === 'pay') fechar() };
+$('gerar').onclick = async () => {
+  if ($('gerar').disabled) return; $('perr').textContent = '';
+  $('gerar').disabled = true; $('gerar').textContent = 'Gerando o Pix…';
+  try { const j = await api('/api/tarot/pedido', { v: FUNIL, bio: BIO, email: LS.g('email') || '', tipo: PLANO, fidelidade: LS.g('fid') }); const o = { id: j.pedido, pix: j.pix_code, qr: j.qr_base64 || '', chave: j.chave, valor: j.valor, plano: PLANO, t: Date.now() }; LS.s('circ_pend', o); track('circulo-pix-gerado', { valor: j.valor }); mostrarPix(o) }
+  catch (e) { $('perr').textContent = (e.message || 'Não deu certo.') + ' Toque pra tentar de novo.' }
+  finally { $('gerar').disabled = false; $('gerar').textContent = 'Gerar Pix' }
+};
+async function ativar(o) {
+  try { const j = await api('/api/circulo/ativar', { chave: o.chave, acesso: LS.g('circ_acesso') }); LS.s('circ_acesso', j.acesso); if (j.fidelidade) LS.s('fid', j.fidelidade); LS.s('circ_pend', null); track('circulo-pago', { valor: o.valor, plano: o.plano }); fechar(); toast('Pagamento confirmado ✦ Bem-vinda(o) ao Círculo'); await abrirArea(); scrollTo(0, 0); return true }
+  catch (e) { return false }
+}
+async function checar(o) {
+  if (entregues.has(o.id)) return 'pago';
+  if (Date.now() - o.t > PEND_MS) { descartarPend(); $('w').textContent = 'O Pix expirou. Feche e gere outro.'; return 'falhou' }
+  try { const j = await api('/api/pedido/' + o.id); if (o.cartao && j.detalhe === 'recusado') $('w').textContent = 'O cartão foi recusado. Toque em “Abrir o pagamento no cartão de novo” e tente outro cartão.';
+    if (j.status === 'pago') { if (entregues.has(o.id)) return 'pago'; entregues.add(o.id); clearInterval(poll); if (!(await ativar(o))) { entregues.delete(o.id); $('w').textContent = 'Pagamento recebido. Liberando…'; poll = setInterval(() => checar(o), 4000) } return 'pago' }
+    if (['failed', 'refunded'].includes(j.status)) { descartarPend(); $('w').textContent = 'Esse pagamento não foi concluído. Gere um Pix novo.'; return 'falhou' } } catch (e) {}
+  return 'esperando';
+}
+function mostrarPix(o) {
+  $('p1').hidden = true; $('p2').hidden = false; $('code').textContent = o.pix; $('pv2').textContent = brl(o.valor); $('qr').innerHTML = o.qr ? '<img alt="QR Code do Pix" src="data:image/png;base64,' + o.qr + '">' : '';
+  $('w').textContent = 'Aguardando o pagamento…'; clearInterval(poll); poll = setInterval(() => checar(o), 4000);
+  modoPag(o);
+}
+$('copiar').onclick = () => { copy($('code').textContent, 'Código Pix copiado ✦ Cole no app do banco'); track('circulo-pix-copiado') };
+function modoPag(o) {
+  $('p2').classList.toggle('modoCartao', !!o.cartao); $('cartaoBtn').hidden = !!o.cartao || !(+o.valor >= 15);
+  if (o.cartao) { $('cartaoVolta').href = o.init || '#'; $('w').textContent = 'Confirmando o pagamento no cartão…'; }
+}
+$('cartaoBtn').onclick = async () => {
+  const p = pendAtivo(); if (!p) return; const b = $('cartaoBtn'); b.disabled = true; b.textContent = 'Abrindo o pagamento no cartão…';
+  try { const j = await api('/api/cartao', { tipo: p.plano || 'circulo', v: FUNIL, bio: BIO, fidelidade: LS.g('fid'), volta: location.href.split('#')[0].split('?')[0] });
+    LS.s('circ_pend', { ...p, id: j.pedido, pix: '', qr: '', chave: j.chave, valor: j.valor, cartao: true, init: j.init_point, t: Date.now() }); track('circulo-cartao', { valor: j.valor }); location.href = j.init_point }
+  catch (e) { b.disabled = false; b.textContent = '💳 Prefere cartão? Pague em até 12x'; toast(e.message || 'Não deu pra abrir o cartão agora. Use o Pix.') }
+};
+$('japaguei').onclick = async () => { const p = pendAtivo(); if (!p) return; $('w').textContent = 'Verificando…'; if (await checar(p) === 'esperando') $('w').textContent = 'Ainda não chegou. Pode levar alguns segundos depois de pagar.' };
+$('pbAbrir').onclick = () => { const p = pendAtivo(); if (p) { abrirPay(); mostrarPix(p) } };
+$('pbX').onclick = async () => { const p = pendAtivo(); if (p && await checar(p) === 'pago') return; descartarPend() };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { const p = pendAtivo(); if (p) checar(p) } });
+
+/* entrada: link guardado, acesso salvo ou pagamento pendente */
+(async function () {
+  const h = new URLSearchParams(location.hash.slice(1)).get('a'); if (h) { LS.s('circ_acesso', h); history.replaceState(null, '', location.pathname + location.search) }
+  const p = pendAtivo();
+  if (p) { track('circulo-pix-voltou'); abrirPay(); mostrarPix(p); checar(p); if (LS.g('circ_acesso')) abrirArea(); return }
+  if (LS.g('circ_acesso')) abrirArea();
+})();
+
+/* céu */
+(function () { const c = $('sky'), x = c.getContext('2d'); let w, h, st = []; const rs = () => { w = c.width = innerWidth * devicePixelRatio; h = c.height = innerHeight * devicePixelRatio; st = Array.from({ length: 140 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.4 * devicePixelRatio, p: Math.random() * 6 })) }; rs(); addEventListener('resize', rs);
+  const red = matchMedia('(prefers-reduced-motion:reduce)').matches; (function f(t) { x.clearRect(0, 0, w, h); for (const s of st) { x.globalAlpha = .35 + .65 * Math.abs(Math.sin(t / 1400 + s.p)); x.fillStyle = '#fff'; x.beginPath(); x.arc(s.x, s.y, s.r, 0, 7); x.fill() } if (!red) requestAnimationFrame(f) })(0) })();
+</script>
+</body>
+</html>

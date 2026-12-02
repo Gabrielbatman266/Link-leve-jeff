@@ -662,7 +662,7 @@ function extras(x, l) {
 }
 async function precosAtuais() { try { return await api('/api/tarot/precos?v=' + FUNIL + '&f=' + encodeURIComponent(LS.g('fid') || '')) } catch (e) { return { completa: 5, profunda: 14.9, cigano: 9.9, pacote: 12, numero: 9.9 } } }
 function maisHTML(atual) {
-  const T = [['cigano', '💞', 'Ele(a) vai voltar?', 'Pessoa específica · cigano', '?m=cigano&p=volta'], ['roleta', '🎡', 'Roleta da energia', 'O que está pesando em você?', 'roleta.html?utm_source=mais'], ['imperatriz', '👑', 'Ativação da Imperatriz', '7 dias · egrégora', 'imperatriz.html?utm_source=mais'], ['casal', '💞', 'Vocês combinam?', 'Numerologia do casal', 'casal.html?utm_source=mais'], ['sim', '❓', 'Sim ou não', 'Pergunta rápida', '?m=sim'], ['dia', '🌅', 'Carta do dia', 'Grátis, todo dia', '?m=dia'], ['tarot', '🔮', 'Tarot', '3 cartas grátis', '?m=tarot'], ['numero', '🔢', 'Numerologia', '+ Arcano pessoal', 'numerologia.html']];
+  const T = [['cigano', '💞', 'Ele(a) vai voltar?', 'Pessoa específica · cigano', '?m=cigano&p=volta'], ['circulo', '✨', 'Círculo do Jeff', 'Todo mês com você', 'circulo.html?utm_source=mais'], ['roleta', '🎡', 'Roleta da energia', 'O que está pesando em você?', 'roleta.html?utm_source=mais'], ['imperatriz', '👑', 'Ativação da Imperatriz', '7 dias · egrégora', 'imperatriz.html?utm_source=mais'], ['casal', '💞', 'Vocês combinam?', 'Numerologia do casal', 'casal.html?utm_source=mais'], ['sim', '❓', 'Sim ou não', 'Pergunta rápida', '?m=sim'], ['dia', '🌅', 'Carta do dia', 'Grátis, todo dia', '?m=dia'], ['tarot', '🔮', 'Tarot', '3 cartas grátis', '?m=tarot'], ['numero', '🔢', 'Numerologia', '+ Arcano pessoal', 'numerologia.html']];
   return T.filter(t => t[0] !== atual).map(t => `<a href="${t[4]}" data-mais="${t[0]}"><span>${t[1]}</span>${t[2]}<small>${t[3]}</small></a>`).join('');
 }
 document.addEventListener('click', e => { const a = e.target.closest('[data-mais]'); if (a) track('clicou-mais', { para: a.dataset.mais }); const b = e.target.closest('[data-ev2]'); if (b) track(b.dataset.ev2) });
@@ -841,7 +841,9 @@ async function cartaDia() {
       $('diaTxt').textContent = c.texto.charAt(0).toUpperCase() + c.texto.slice(1) + '. ' + c.intuicao; $('diaCons').textContent = c.conselho; $('diaAf').textContent = '“' + c.afirmacao + '”' }, 900) };
   if (LS.g('dia_visto') === hoje()) $('diaFlip').click(); else LS.s('dia_visto', hoje());
 }
-const DONO = new URLSearchParams(location.search).get('dono');
+const DONO = new URLSearchParams(location.search).get('dono'), CIRC = new URLSearchParams(location.search).get('circulo') && LS.g('circ_bt');
+if (CIRC) { history.replaceState(null, '', location.pathname); LS.s('circ_bt', null); S.tipo = 'completa'; S.modo = 'tarot'; S.baralho = CIRC; S.leitura = null; $('temas').hidden = false; toast('✨ Sua leitura completa do Círculo'); tela(1) }
+else
 if (DONO) { history.replaceState(null, '', location.pathname); api('/api/dono?k=' + encodeURIComponent(DONO)).then(j => { LS.s('dossie', { ...j.dossie, dono: true, t: Date.now() }); toast('Modo de teste do dono ✦ tudo liberado'); abrirDossie() }).catch(() => toast('Link de teste inválido')) }
 else if (MODO === 'dia') cartaDia();
 else if (!gratisUsada() && !pagoGuardado() && !pendAtivo() && !new URLSearchParams(location.search).has('inicio')) inicioRapido();
