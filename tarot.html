@@ -403,7 +403,7 @@ label.f input:focus{outline:none;border-color:var(--gold)}
     <button class="link dim" id="trocar">Trocar de leitura / gerar outro Pix</button>
   </div>
 </div></div>
-<div id="pendBar" hidden><span>⏳ Seu Pix de <b id="pbV"></b> ainda está esperando</span><button id="pbAbrir">Pagar</button><button id="pbX" aria-label="Descartar">✕</button></div>
+<div id="pendBar" hidden><span>⏳ Seu pagamento de <b id="pbV"></b> ainda está esperando</span><button id="pbAbrir">Pagar</button><button id="pbX" aria-label="Descartar">✕</button></div>
 <div id="toast"></div>
 
 <script>
@@ -835,7 +835,7 @@ async function cartaDia() {
   $('streak').textContent = seq > 1 ? `🔥 ${seq} dias seguidos` : '✦ Primeiro dia da sua sequência';
   $('maisDia').innerHTML = maisHTML('dia');
   let c; try { c = await api('/api/dia?u=' + uid + '&d=' + hoje()) } catch (e) { toast('Sem conexão agora.'); return }
-  $('diaFace').outerHTML = face(c);
+  { const df = $('diaFace'); if (df) df.outerHTML = face(c).replace('<div class="cf ', '<div id="diaFace" class="cf '); }
   $('diaFlip').onclick = () => { if ($('diaFlip').classList.contains('on')) return; $('diaFlip').classList.add('on'); vib(20); track('dia-virou');
     setTimeout(() => { $('diaRes').hidden = false; $('diaFoco').textContent = c.foco; $('diaNome').innerHTML = esc(c.nome) + (c.invertida ? '<span class="tagInv">invertida</span>' : '');
       $('diaTxt').textContent = c.texto.charAt(0).toUpperCase() + c.texto.slice(1) + '. ' + c.intuicao; $('diaCons').textContent = c.conselho; $('diaAf').textContent = '“' + c.afirmacao + '”' }, 900) };
