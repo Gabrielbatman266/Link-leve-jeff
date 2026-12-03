@@ -267,7 +267,7 @@ $('mir').onclick=()=>$('tp').classList.toggle('mirror');
 /* ---------- gravação ---------- */
 async function ensureMic(){
   if(stream)return true;
-  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:false,channelCount:1}});
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1,sampleRate:48000}});
     actx=new (window.AudioContext||window.webkitAudioContext)();an=actx.createAnalyser();an.fftSize=512;actx.createMediaStreamSource(stream).connect(an);return true}
   catch(e){toast('Sem acesso ao microfone — libere nas configurações do navegador');return false}
 }
@@ -279,7 +279,7 @@ async function start(){
   if(actx.state==='suspended')await actx.resume();
   chunks=[];discard=false;
   const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
-  rec=new MediaRecorder(stream,mt?{mimeType:mt,audioBitsPerSecond:128000}:{});
+  rec=new MediaRecorder(stream,mt?{mimeType:mt,audioBitsPerSecond:192000}:{});
   const idx=cur,mine=chunks;
   rec.ondataavailable=e=>e.data.size&&mine.push(e.data);
   rec.onstop=async function(){
